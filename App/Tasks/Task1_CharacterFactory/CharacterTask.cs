@@ -1,44 +1,34 @@
-using System;
+namespace App.Tasks.Task1_CharacterFactory;
 
-namespace App.Tasks.Task1_CharacterFactory
+public interface ICharacter
 {
-    // Интерфейс персонажа
-    public interface ICharacter
-    {
-        string Name { get; set; }
-        void Attack();
-    }
+    string Name { get; set; }
+    void Attack();
+}
 
-    // Класс Воина
-    public class Warrior : ICharacter
+public class CharacterFactory<T> where T : ICharacter, new()
+{
+    public T Create(string name)
     {
-        public string Name { get; set; } = string.Empty;
-
-        public void Attack()
+        return new T()
         {
-            Console.WriteLine("Воин наносит удар мечом!");
-        }
+            Name = name
+        };
     }
-
-    // Класс Мага
-    public class Mage : ICharacter
+}
+public class Warrior : ICharacter
+{
+    public string Name { get; set; }
+    public void Attack()
     {
-        public string Name { get; set; } = string.Empty;
-
-        public void Attack()
-        {
-            Console.WriteLine("Маг кастует огненный шар!");
-        }
+        System.Console.WriteLine("Воин наносит удар мечом!");
     }
-
-    // Обобщенная фабрика персонажей
-    public class CharacterFactory<T> where T : ICharacter, new()
+}
+public class Mage : ICharacter
+{
+    public string Name { get; set; }
+    public void Attack()
     {
-        public T Create(string name)
-        {
-            var character = new T();
-            character.Name = name;
-            return character;
-        }
+        System.Console.WriteLine("Маг кастует огненный шар!");
     }
 }

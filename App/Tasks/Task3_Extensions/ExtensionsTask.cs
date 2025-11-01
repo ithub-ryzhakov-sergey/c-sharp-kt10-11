@@ -1,52 +1,45 @@
-using System;
-using System.Collections.Generic;
+using System.Data.Common;
+using System.Runtime.InteropServices;
+using System.Globalization;
 
-namespace App.Tasks.Task3_Extensions
+namespace App.Tasks.Task3_Extensions;
+
+public interface IDataRow
 {
-    // Интерфейс для форматирования данных
-    public interface IDataRow
+    string GetFormattedString();
+}
+
+public class Employee : IDataRow
+{
+    public int Id;
+    public string FullName;
+    public string Position;
+    public string GetFormattedString()
     {
-        string GetFormattedString();
+        return $"ID: {Id}, Имя: {FullName}, Должность: {Position}";
     }
-
-    // Класс сотрудника
-    public class Employee : IDataRow
+}
+public class Product : IDataRow
+{
+    public string Sku;
+    public string Name;
+    public decimal Price;
+    public string GetFormattedString()
     {
-        public int Id { get; set; }
-        public string FullName { get; set; } = string.Empty;
-        public string Position { get; set; } = string.Empty;
-
-        public string GetFormattedString()
+        return $"Артикул: {Sku}, Название: {Name}, Цена: {Price.ToString(CultureInfo.InvariantCulture)}";
+    }
+}
+public static class CollectionExtensions
+{
+    public static void PrintToConsole<T>(this IEnumerable<T> collection) where T : IDataRow
+    {
+        if (collection == null)
         {
-            return $"ID: {Id}, Имя: {FullName}, Должность: {Position}";
+            throw new ArgumentNullException();
         }
-    }
-
-    // Класс продукта
-    public class Product : IDataRow
-    {
-        public string Sku { get; set; } = string.Empty;
-        public string Name { get; set; } = string.Empty;
-        public decimal Price { get; set; }
-
-        public string GetFormattedString()
+        foreach (var item in collection)
         {
-            return $"Артикул: {Sku}, Название: {Name}, Цена: {Price:F2}";
-        }
-    }
-
-    // Статический класс с методами расширения
-    public static class CollectionExtensions
-    {
-        public static void PrintToConsole<T>(this IEnumerable<T> collection) where T : IDataRow
-        {
-            if (collection == null)
-                throw new ArgumentNullException(nameof(collection));
-
-            foreach (var item in collection)
-            {
-                Console.WriteLine(item.GetFormattedString());
-            }
+            System.Console.WriteLine(item.GetFormattedString());
         }
     }
 }

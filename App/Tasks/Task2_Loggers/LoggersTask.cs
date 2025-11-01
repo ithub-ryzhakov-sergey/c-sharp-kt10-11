@@ -1,29 +1,24 @@
-using System;
+namespace App.Tasks.Task2_Loggers;
 
-namespace App.Tasks.Task2_Loggers
+public class ObjectLogger<T> where T : class
 {
-    // Логгер для ссылочных типов
-    public class ObjectLogger<T> where T : class
+    public void Log(T data)
     {
-        public void Log(T data)
+        if (data == null)
         {
-            if (data == null)
-            {
-                Console.WriteLine("Объект пуст (null)");
-            }
-            else
-            {
-                Console.WriteLine(data.ToString());
-            }
+            System.Console.WriteLine("Объект пуст (null)");
+        }
+        else
+        {
+            System.Console.WriteLine(data.ToString());
         }
     }
+}
 
-    // Логгер для типов-значений
-    public class ValueLogger<T> where T : struct
+public class ValueLogger<T> where T : struct
+{
+    public void Log(T data)
     {
-        public void Log(T data)
-        {
-            Console.WriteLine(data.ToString());
-        }
+        System.Console.WriteLine(data.ToString());
     }
 }
